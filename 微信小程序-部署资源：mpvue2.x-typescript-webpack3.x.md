@@ -2,6 +2,7 @@ Welcome to the mpvue2-typescript wiki!
 
 #  微信小程序-部署资源 
 技术框架：mpvue2.x+typescript+webpack3.x
+
 github链接：
 [https://github.com/pantt/mpvue2-typescript](https://github.com/pantt/mpvue2-typescript)
 
