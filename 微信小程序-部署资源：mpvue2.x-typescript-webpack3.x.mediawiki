@@ -29,14 +29,13 @@ mpvue 继承自 Vue.js，其技术规范和语法特点与 Vue.js 保持一致�
   $ npm run dev
   
 此时mpvue版本应为2.x,webpack 3.x
-截止目前（2.19/2/26）:
+截止目前（2019/2/26）:
 mpvue暂不支持webpack4,mpvue-entry暂不支持mpvue 2.x
 接下来，只需启动微信开发者工具，引入项目目录dist中的wx文件夹即可预览到简单的 mpvue 小程序。
 ===2.配置Typescript ===
 ==1.安装依赖：==
 
-  # 安装 vue 与装饰器
-  # vue-class-component是Vue官方编写的支持typescript的装饰器组件 - vue-property-decorator也是支持typescript的组件，它继承自vue-class-component，增加了多个Vue组件功能。
+  # 安装 vue 与装饰器,mpvue-loader目前支持用TypeScript来写，功能还在完善中(WIP)。需要搭配vue-property-decorator来使用。
   $ npm install --save vue vue-property-decorator 
   # 安装 typescript
   $ npm install --save typescript@3.3.3333 
@@ -44,12 +43,17 @@ mpvue暂不支持webpack4,mpvue-entry暂不支持mpvue 2.x
   $  npm install --save ts-loader@3.1.1 awesome-typescript-loader@4.0.1
   # 安装声明文件@types/node @types/weixin-app
   $ npm install --save @types/node @types/weixin-app
-  # 
+  
+ * 安装官方微信小程序定义文件:[[https://github.com/wechat-miniprogram/api-typings#%E5%BE%AE%E4%BF%A1%E5%B0%8F%E7%A8%8B%E5%BA%8F%E5%AE%9A%E4%B9%89%E6%96%87%E4%BB%B6]]
+
+ 此为微信小程序 API 的 TypeScript 类型定义文件,请时刻关注官方最新版本
+  $ npm install miniprogram-api-typings
 
 ==2.配置webpack 3.x：==
 * 找到resolve属性，在extensions参数中增加'.ts'：
-
-  resolve: {
+  
+  // webpack.conf.js
+  resolve: 
     extensions: ['.js', '.vue', '.json','.ts'],
     alias: {
       'vue': 'mpvue',
@@ -186,7 +190,7 @@ main.ts中：
     'onPageScroll', // 页面滚动
     'onTabItemTap', //当前是 tab 页时， 点击 tab 时触发 （mpvue 0.0.16 支持）
   ])
-  Vue.config.productionTip = false<WRAP center round important 60%>
+  Vue.config.productionTip = false
   // 在这个地方引入是为了registerHooks先执行
   const MyApp = require('./App.vue').default as IMpVue
   const app = new Vue(MyApp)
@@ -219,11 +223,11 @@ app.vue中
 
 mpvue-loader目前支持用TypeScript来写，功能还在完善中(WIP)。目前实现了用<script lang="ts" src="./xx.ts"></script>这种方式的自动识别
 
-  //App.vue
+  <!-- App.vue -->
   <script lang="ts" src="./app.ts"></script>
   <style></style>
 
-  //app,ts
+  //app.ts
   import { Vue, Component } from 'vue-property-decorator'
   declare module "vue/types/vue" {
   interface Vue {
@@ -250,14 +254,13 @@ mpvue-loader目前支持用TypeScript来写，功能还在完善中(WIP)。目�
  
 页面中：
 
-   <!-- page.vue -->
+   <!-- index.vue -->
   <template>
   <div class="counter-warp">
     <p>Mpvue</p>
     <p>ts value {{ ver }}</p>
     <card text="card component"></card>
-    <comp-b text="card component"></comp-b>
-    <a :href="AppUrls.COUNTER" class="home">去往vuex</a>
+    <a href="../counter/main" class="home">去往vuex</a>
   </div>
   </template>
   <!--必须指定为ts-->
@@ -266,18 +269,15 @@ mpvue-loader目前支持用TypeScript来写，功能还在完善中(WIP)。目�
 
   // index.ts
   import { Vue, Component } from 'vue-property-decorator'
-  import { AppUrls } from '@/utils/consts.ts'
   import Card from '@/components/card.vue' // mpvue目前只支持的单文件组件
-  import CompB from '@/components/compb.vue' // mpvue目前只支持的单文件组件
   // 必须使用装饰器的方式来指定component
   @Component({
     components: {
       Card,
-      CompB, //注意，vue的组件在template中的用法，`CompB` 会被转成 `comp-b`
     },
   })
   class Index extends Vue {
-    AppUrls = AppUrls
+   
     ver: number = 123
     onShow() { // 小程序 hook
     }
@@ -285,6 +285,12 @@ mpvue-loader目前支持用TypeScript来写，功能还在完善中(WIP)。目�
     }
   }
   export default Index
+
+  //main.ts
+  import Vue from 'vue'
+  import App from './index.vue'
+  const app = new Vue(App)
+  app.$mount()
   
 组件中：
   
@@ -316,12 +322,3 @@ mpvue-loader目前支持用TypeScript来写，功能还在完善中(WIP)。目�
    }
   }
   export default Card
-
-
-
-
-
-
-
-
-
