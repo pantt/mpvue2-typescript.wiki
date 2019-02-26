@@ -1,23 +1,26 @@
 Welcome to the mpvue2-typescript wiki!
 
-====== 微信小程序-部署资源 ======
+#  微信小程序-部署资源 
 技术框架：mpvue2.x+typescript+webpack3.x
+github链接：
+[https://github.com/pantt/mpvue2-typescript](https://github.com/pantt/mpvue2-typescript)
 
-===== 目录 =====
+## 目录 
 
   * 开发准备 
   * 框架
   * 工具
   * 模板
   * 组件
-===== 开发准备 =====
+  ### 开发准备
 1.在微信公众平台注册申请AppID
 
 2.安装开发者工具：在微信公众平台安装开发者工具，用于小程序调试
-===== 框架 =====
-==== 部署框架： mpvue====
+### 框架 
+#### 部署框架： mpvue
 mpvue 继承自 Vue.js，其技术规范和语法特点与 Vue.js 保持一致。
-===1.vue-cli创建mpvue ===
+##### 1.vue-cli创建mpvue 
+```
   # 全局安装 vue-cli
   $ npm install --global vue-cli
   # 创建一个基于 mpvue-quickstart 模板的新项目
@@ -27,15 +30,15 @@ mpvue 继承自 Vue.js，其技术规范和语法特点与 Vue.js 保持一致�
   $ npm install
   # 启动构建
   $ npm run dev
-  
+  ```
 此时mpvue版本应为2.x,webpack 3.x
 截止目前（2019/2/26）:
-mpvue暂不支持webpack4,mpvue-entry暂不支持mpvue 2.x
+`*mpvue暂不支持webpack4,mpvue-entry暂不支持mpvue 2.x`
 接下来，只需启动微信开发者工具，引入项目目录dist中的wx文件夹即可预览到简单的 mpvue 小程序。
-===2.配置Typescript ===
-==1.安装依赖：==
-
-  # 安装 vue 与装饰器,mpvue-loader目前支持用TypeScript来写，功能还在完善中(WIP)。需要搭配vue-property-decorator来使用。
+##### 2.配置Typescript 
+###### 1.安装依赖
+```
+  # 安装 vue 与装饰器,mpvue-loader目前支持用TypeScript来写，功能还在完善中(WIP)。需要搭 配vue-property-decorator来使用。
   $ npm install --save vue vue-property-decorator 
   # 安装 typescript
   $ npm install --save typescript@3.3.3333 
@@ -43,15 +46,16 @@ mpvue暂不支持webpack4,mpvue-entry暂不支持mpvue 2.x
   $  npm install --save ts-loader@3.1.1 awesome-typescript-loader@4.0.1
   # 安装声明文件@types/node @types/weixin-app
   $ npm install --save @types/node @types/weixin-app
-  
+  ```
  * 安装官方微信小程序定义文件:[[https://github.com/wechat-miniprogram/api-typings#%E5%BE%AE%E4%BF%A1%E5%B0%8F%E7%A8%8B%E5%BA%8F%E5%AE%9A%E4%B9%89%E6%96%87%E4%BB%B6]]
 
- 此为微信小程序 API 的 TypeScript 类型定义文件,请时刻关注官方最新版本
+   此为微信小程序 API 的 TypeScript 类型定义文件,请时刻关注官方最新版本
+ ```
   $ npm install miniprogram-api-typings
-
-==2.配置webpack 3.x：==
+```
+###### 2.配置webpack 3.x：
 * 找到resolve属性，在extensions参数中增加'.ts'：
-  
+  ```
   // webpack.conf.js
   resolve: 
     extensions: ['.js', '.vue', '.json','.ts'],
@@ -63,7 +67,7 @@ mpvue暂不支持webpack4,mpvue-entry暂不支持mpvue 2.x
    }
 
 * 添加对应的loader：
-
+```
   // webpack.conf.js
   module.exports = {
   //...
@@ -110,18 +114,20 @@ mpvue暂不支持webpack4,mpvue-entry暂不支持mpvue 2.x
     ]
   // ...
   }
+```
+* 让TypeScript识别Vue文件:
 
-*让TypeScript识别Vue文件:
 TypeScript识别不了后缀为vue的文件，需要加入一个声明文件，在项目的src目录下新建一个名为vue-shim.d.ts的文件，在其中增加代码：
-
+```
   declare module "*.vue" {
     import Vue from "vue";
     export default Vue;
   }
+```
+* 增加TypeScript配置:
 
-*增加TypeScript配置:
 为了使用TypeScript我们需要给它指定一个配置，在项目根目录下新建一个名为tsconfig.json的文件，增加内容(示例，完整配置请查看https://www.tslang.cn/docs/handbook/tsconfig-json.html)：
-
+```
   {
   "compilerOptions": {
     // 与 Vue 的浏览器支持保持一致
@@ -163,9 +169,9 @@ TypeScript识别不了后缀为vue的文件，需要加入一个声明文件，�
     }
   }
 
-
-main.ts中：
-
+```
+* main.ts中：
+```
   // main.ts
   import { Component, Emit, Inject, Model, Prop, Provide, Vue, Watch } from 'vue-property-decorator';
   import { VueConstructor } from "vue";
@@ -196,12 +202,10 @@ main.ts中：
   const app = new Vue(MyApp)
   app.$mount()
 
+```
 
-<WRAP center round important 60%>
-配置完main.js后需要将webpack.conf.js中的配置入口文件后缀改为.ts,如下
-</WRAP>
- 
-
+* 配置完main.ts后需要将webpack.conf.js中的配置入口文件后缀改为.ts,如下
+```
    //webpack.conf.js
    //...
    //配置多入口
@@ -218,15 +222,15 @@ main.ts中：
    const pagesEntry = getEntry(resolve('./src'), 'pages/**/main.ts')
    const entry = Object.assign({}, appEntry, pagesEntry)
    //...
-
-app.vue中
-
-mpvue-loader目前支持用TypeScript来写，功能还在完善中(WIP)。目前实现了用<script lang="ts" src="./xx.ts"></script>这种方式的自动识别
-
+```
+* app.vue中
+ mpvue-loader目前支持用TypeScript来写，功能还在完善中(WIP)。目前实现了用``<script lang="ts" src="./xx.ts">``</script>这种方式的自动识别
+```
   <!-- App.vue -->
   <script lang="ts" src="./app.ts"></script>
   <style></style>
-
+```
+```
   //app.ts
   import { Vue, Component } from 'vue-property-decorator'
   declare module "vue/types/vue" {
@@ -251,9 +255,9 @@ mpvue-loader目前支持用TypeScript来写，功能还在完善中(WIP)。目�
     }
   }
   export default App
- 
-页面中：
-
+ ```
+* 页面中：
+```
    <!-- index.vue -->
   <template>
   <div class="counter-warp">
@@ -266,7 +270,8 @@ mpvue-loader目前支持用TypeScript来写，功能还在完善中(WIP)。目�
   <!--必须指定为ts-->
   <script lang="ts" src="./index.ts"></script>
   <style></style>
-
+```
+```
   // index.ts
   import { Vue, Component } from 'vue-property-decorator'
   import Card from '@/components/card.vue' // mpvue目前只支持的单文件组件
@@ -285,15 +290,16 @@ mpvue-loader目前支持用TypeScript来写，功能还在完善中(WIP)。目�
     }
   }
   export default Index
-
+```
+```
   //main.ts
   import Vue from 'vue'
   import App from './index.vue'
   const app = new Vue(App)
   app.$mount()
-  
-组件中：
-  
+  ```
+* 组件中：
+  ```
   <!-- card.vue -->
   <template>
    <div>
@@ -305,6 +311,7 @@ mpvue-loader目前支持用TypeScript来写，功能还在完善中(WIP)。目�
   <!--必须指定为ts-->
   <script lang="ts" src="./card.ts"></script>
   <style></style>
+```
 
   // card.ts
   import { Vue, Component, Prop } from 'vue-property-decorator'
@@ -322,3 +329,7 @@ mpvue-loader目前支持用TypeScript来写，功能还在完善中(WIP)。目�
    }
   }
   export default Card
+```
+
+
+
