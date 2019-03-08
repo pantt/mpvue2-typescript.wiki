@@ -3,22 +3,13 @@ Welcome to the mpvue2-typescript wiki!
 #  微信小程序-部署资源 
 技术框架：mpvue2.x+typescript+webpack3.x
 
-github链接：
-[https://github.com/pantt/mpvue2-typescript](https://github.com/pantt/mpvue2-typescript)
-
-## 目录 
-
-  * 开发准备 
-  * 框架
-  * 工具
-  * 模板
-  * 组件
-  ### 开发准备
+部署完成的模板github链接：[https://github.com/pantt/mpvue2-typescript](https://github.com/pantt/mpvue2-typescript)
+## 开发准备 
 1.在微信公众平台注册申请AppID
 
 2.安装开发者工具：在微信公众平台安装开发者工具，用于小程序调试
-### 框架 
-#### 部署框架： mpvue
+
+### 部署框架： mpvue
 mpvue 继承自 Vue.js，其技术规范和语法特点与 Vue.js 保持一致。
 ##### 1.vue-cli创建mpvue 
 ```
@@ -331,6 +322,3 @@ TypeScript识别不了后缀为vue的文件，需要加入一个声明文件，�
   }
   export default Card
 ```
-
-
-
